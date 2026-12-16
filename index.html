@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THRIFTING - Game Gacha Fashion Antik</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{margin:0;background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);padding:12px;color:#fff;padding-bottom:90px}
+h1{text-align:center;font-size:30px;margin:8px 0 2px;letter-spacing:2px}
+.sub{text-align:center;color:#fbbf24;font-weight:bold;letter-spacing:1px}
+.card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:10px}.box{flex:1;text-align:center;padding:12px;border-radius:14px}
+.duIT{background:linear-gradient(135deg,#16a34a,#22c55e)}.aset{background:linear-gradient(135deg,#2563eb,#a855f7)}.untung{background:linear-gradient(135deg,#f59e0b,#f97316)}
+.tabs{display:flex;gap:8px;overflow-x:auto}.tabs button{width:auto;white-space:nowrap;background:rgba(255,255,255,.2);padding:10px 12px;color:#fff;border:none;border-radius:10px}.tabs button.on{background:#fff;color:#111}
+.produk{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.p{background:#fff;color:#111;border-radius:14px;padding:0 0 10px;text-align:center;overflow:hidden}
+.p img{width:100%;height:110px;object-fit:cover}
+.p.legendaris{border:3px solid #f59e0b;box-shadow:0 0 15px #f59e0b}
+.p.epik{border:3px solid #a855f7}.p.langka{border:3px solid #3b82f6}
+.p b{display:block;font-size:13px;padding:0 6px}.p .harga{color:#16a34a;font-weight:bold;font-size:15px}
+.badge{display:inline-block;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:bold;color:#fff;margin:4px 0}
+.biasa{background:#9ca3af}.langka-bg{background:#3b82f6}.epik-bg{background:#a855f7}.legendaris-bg{background:#f59e0b}
+.naik{color:#16a34a;font-size:12px}.turun{color:#dc2626;font-size:12px}
+button{padding:10px;border-radius:10px;border:none;font-weight:bold;cursor:pointer;width:100%;margin:4px 0}
+.btn-beli{background:#16a34a;color:#fff}.btn-reset{background:rgba(255,255,255,.2);color:#fff}
+.inv-item{display:flex;gap:10px;background:#fff;color:#111;padding:8px;border-radius:12px;margin:6px 0;align-items:center}
+.inv-item img{width:60px;height:60px;object-fit:cover;border-radius:10px}
+.gacha-box{text-align:center;background:linear-gradient(135deg,#e94560,#a855f7);border-radius:18px;padding:16px;margin-bottom:12px}
+.gacha-box img{width:100%;height:140px;object-fit:cover;border-radius:12px}
+#hasilGacha{display:none;background:#fff;color:#111;border-radius:14px;padding:12px;margin-top:10px;text-align:center}
+#hasilGacha img{width:100%;height:140px;object-fit:cover;border-radius:10px}
+@keyframes goyang{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(4deg) scale(1.05)}75%{transform:rotate(-4deg) scale(1.05)}}
+.goyang{animation:goyang .2s infinite}
+@keyframes pop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .5s ease}
+@keyframes kilau{0%,100%{box-shadow:0 0 10px #f59e0b}50%{box-shadow:0 0 30px #f59e0b,0 0 50px #fff}}
+.jackpot{animation:kilau 1s infinite}
+#gachaAnimasi{display:none;background:#111;border-radius:12px;padding:12px;margin-top:10px}
+#gachaAnimasi img{height:160px}
+.misi-item{background:#fff;color:#111;padding:10px;border-radius:12px;margin:6px 0;display:flex;justify-content:space-between;align-items:center}
+.bar-misi{height:10px;background:#e5e7eb;border-radius:5px;margin-top:4px;overflow:hidden}.bar-misi div{height:100%;background:#16a34a}
+.reward-box{background:linear-gradient(135deg,#f59e0b,#e94560);border-radius:18px;padding:14px;text-align:center;margin-bottom:12px}
+.upgrade-btn{background:#8b5cf6;color:#fff;padding:5px 8px;font-size:12px;width:auto}
+</style>
+</head>
+<body>
+<h1>👕 THRIFTING 👑</h1><p class="sub">GACHA • KOLEKSI • JUAL BELI FASHION ANTIK</p>
+
+<div class="card">
+<div class="row">
+<div class="box duIT"><small>💰 DUIT KAMU</small><b id="duit">Rp 0</b></div>
+<div class="box aset"><small>👕 NILAI KOLEKSI</small><b id="nilaiBarang">Rp 0</b></div>
+</div>
+<div class="row" style="margin-top:10px"><div class="box untung"><small>🏆 TOTAL KEKAYAAN</small><b id="total">Rp 0</b></div></div>
+<p style="text-align:center;font-size:13px" id="hari"></p>
+<p style="text-align:center;font-size:12px" id="pesan">Buka Gacha buat dapet barang Legendaris!</p>
+</div>
+
+<div class="reward-box" id="dailyBox">
+<h2 style="margin:0">🎁 DAILY REWARD - THRIFTING</h2>
+<p id="dailyInfo" style="font-size:13px"></p>
+<div style="display:flex;gap:6px;justify-content:center" id="dailyList"></div>
+<button id="btnDaily" onclick="klaimDaily()" style="background:#fff;color:#e94560;margin-top:10px">KLAIM HADIAH HARI INI 🎁</button>
+</div>
+
+<div class="card">
+<h3>🎯 MISI HARIAN THRIFTING - <span id="misiTanggal"></span></h3>
+<div id="listMisi"></div>
+</div>
+
+<div class="gacha-box">
+<h2 style="margin:0">🎁 GACHA THRIFTING BOX</h2>
+<p style="font-size:13px">1x = Rp 25.000 | 5x = Rp 100.000 (DISKON!)</p>
+<img id="imgBox" src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=600&q=80">
+<p style="font-size:12px">⚪ Biasa 60% • 🔵 Langka 25% • 🟣 Epik 10% • 🟡 Legendaris 5%</p>
+<button onclick="gacha(1)" style="background:#fff;color:#e94560">BUKA 1 BOX - Rp 25.000 🎁</button>
+<button onclick="gacha(5)" style="background:#fbbf24;color:#111">BUKA 5 BOX - Rp 100.000 🔥</button>
+<button onclick="toggleSuara()" id="btnSuara" style="background:rgba(255,255,255,.3);color:#fff">🔊 SUARA: ON</button>
+<div id="gachaAnimasi"><img id="imgMuter" src=""><div id="teksMuter">🎲 Lagi ngacak...</div><div style="font-size:30px">🎰 🎰 🎰</div></div>
+<div id="hasilGacha"></div>
+</div>
+
+<div class="card">
+<h3>🛍️ Market Thrifting</h3>
+<div class="tabs">
+<button class="on" onclick="filterRarity('semua',this)">SEMUA</button>
+<button onclick="filterRarity('Biasa',this)">⚪ BIASA</button>
+<button onclick="filterRarity('Langka',this)">🔵 LANGKA</button>
+<button onclick="filterRarity('Epik',this)">🟣 EPIK</button>
+<button onclick="filterRarity('Legendaris',this)">🟡 LEGENDARIS</button>
+</div>
+<div class="produk" id="pasar"></div>
+<button onclick="acakHarga()" style="background:#e94560;color:#fff">🔄 Hari Berikutnya</button>
+</div>
+
+<div class="card">
+<h3>🎒 Koleksi Thrifting Kamu</h3>
+<p style="font-size:12px;text-align:center">Klik ✨ UPGRADE buat naikin harga + level barang!</p>
+<div id="inv"></div>
+<button onclick="jualSemua()" style="background:#f59e0b;color:#fff">JUAL SEMUA! 💰</button>
+</div>
+
+<div class="card"><h3>🏆 Kelas Kolektor Thrifting</h3><p>⚪ Pemula • 🔵 Langka 500rb • 🟣 Epik 1jt • 🟡 LEGENDARIS 5jt • 👑 SULTAN THRIFTING 10jt+</p><p id="rank" style="text-align:center;font-weight:bold;color:#fbbf24"></p><button class="btn-reset" onclick="resetGame()">Main Lagi</button></div>
+<div style="text-align:center;color:#fbbf24;font-weight:bold">THRIFTING - MADE BY RDZLFTR<br><small>👕 Cari Barang Antik, Jadi Sultan!</small></div>
+
+<script>
+let items = [
+{nama:'Kaos Antik 90an',kelas:'Biasa',harga:25000,modal:25000,img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&q=80',level:0},
+{nama:'Topi Antik Vintage',kelas:'Biasa',harga:18000,modal:18000,img:'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=400&q=80',level:0},
+{nama:'Jeans Antik Bekas',kelas:'Biasa',harga:30000,modal:30000,img:'https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&q=80',level:0},
+{nama:'Syal Antik',kelas:'Biasa',harga:15000,modal:15000,img:'https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=400&q=80',level:0},
+{nama:'Kacamata Antik Jadul',kelas:'Biasa',harga:20000,modal:20000,img:'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&q=80',level:0},
+{nama:'Sepatu Antik Nike 1998',kelas:'Langka',harga:120000,modal:120000,img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80',level:0},
+{nama:'Jaket Antik Levis',kelas:'Langka',harga:150000,modal:150000,img:'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&q=80',level:0},
+{nama:'Tas Antik Kulit',kelas:'Langka',harga:90000,modal:90000,img:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&q=80',level:0},
+{nama:'Jam Casio Antik',kelas:'Langka',harga:110000,modal:110000,img:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80',level:0},
+{nama:'Kaos Band Metal Antik',kelas:'Langka',harga:85000,modal:85000,img:'https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=400&q=80',level:0},
+{nama:'Sepatu Jordan 1985',kelas:'Epik',harga:450000,modal:450000,img:'https://images.unsplash.com/photo-1597045566677-8cf032ed6634?w=400&q=80',level:0},
+{nama:'Jam Rolex Vintage',kelas:'Epik',harga:800000,modal:800000,img:'https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=400&q=80',level:0},
+{nama:'Jaket Kulit 70an',kelas:'Epik',harga:350000,modal:350000,img:'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&q=80',level:0},
+{nama:'Tas Hermes Vintage',kelas:'Epik',harga:650000,modal:650000,img:'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=80',level:0},
+{nama:'Kaos Supreme OG',kelas:'Epik',harga:300000,modal:300000,img:'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=400&q=80',level:0},
+{nama:'Sepatu Jordan Asli MJ',kelas:'Legendaris',harga:2500000,modal:2500000,img:'https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=400&q=80',level:0},
+{nama:'Jam Patek Philippe',kelas:'Legendaris',harga:3000000,modal:3000000,img:'https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=400&q=80',level:0},
+{nama:'Jaket Artis Legendaris',kelas:'Legendaris',harga:2000000,modal:2000000,img:'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&q=80',level:0},
+{nama:'Kaos Pertama di Dunia',kelas:'Legendaris',harga:5000000,modal:5000000,img:'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=400&q=80',level:0},
+{nama:'Mahkota Fashion 1950',kelas:'Legendaris',harga:1500000,modal:1500000,img:'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&q=80',level:0},
+];
+let duit = Number(localStorage.getItem('thrifting_duit')||200000);
+let inv = JSON.parse(localStorage.getItem('thrifting_inv')||'{}');
+let upgradeData = JSON.parse(localStorage.getItem('thrifting_upgrade')||'{}');
+let hari = Number(localStorage.getItem('thrifting_hari')||1);
+let filter='semua';
+let suaraOn=true;
+let today = new Date().toISOString().slice(0,10);
+let lastDaily = localStorage.getItem('thrifting_daily_last')||'';
+let streak = Number(localStorage.getItem('thrifting_streak')||0);
+let misi = JSON.parse(localStorage.getItem('thrifting_misi')||'null');
+if(!misi || misi.tgl!=today){misi={tgl:today,beli:0,jual:0,gacha:0,klaimBeli:false,klaimJual:false,klaimGacha:false,klaimSemua:false};localStorage.setItem('thrifting_misi',JSON.stringify(misi));}
+function rupiah(n){return 'Rp '+Number(n).toLocaleString('id-ID')}
+function save(){localStorage.setItem('thrifting_duit',duit);localStorage.setItem('thrifting_inv',JSON.stringify(inv));localStorage.setItem('thrifting_hari',hari);localStorage.setItem('thrifting_upgrade',JSON.stringify(upgradeData));localStorage.setItem('thrifting_misi',JSON.stringify(misi));localStorage.setItem('thrifting_daily_last',lastDaily);localStorage.setItem('thrifting_streak',streak);}
+function bunyi(freq,dur,type='sine',vol=0.2){if(!suaraOn)return;try{let ctx=new (window.AudioContext||window.webkitAudioContext)();let o=ctx.createOscillator();let g=ctx.createGain();o.type=type;o.frequency.value=freq;g.gain.value=vol;o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+dur);}catch(e){}}
+function suaraMuter(){bunyi(400+Math.random()*400,0.08,'square',0.08)}
+function suaraJackpot(){[523,659,784,1046,1318].forEach((f,i)=>setTimeout(()=>bunyi(f,0.25,'sine',0.25),i*150))}
+function suaraEpik(){[659,784,1046].forEach((f,i)=>setTimeout(()=>bunyi(f,0.2,'sine',0.2),i*120))}
+function toggleSuara(){suaraOn=!suaraOn;document.getElementById('btnSuara').innerText=suaraOn?'🔊 SUARA: ON':'🔇 SUARA: OFF';}
+let rewards=[10000,15000,20000,30000,50000,75000,100000];
+function renderDaily(){
+  let sudahKlaim = lastDaily==today;
+  document.getElementById('dailyInfo').innerText = sudahKlaim? '✅ Udah klaim hari ini! Streak: '+streak+' hari. Balik besok!' : '🔥 Streak kamu: '+streak+' hari! Klaim hari ke-'+(streak+1)+' dapet '+rupiah(rewards[Math.min(streak,6)])+'!';
+  let html='';rewards.forEach((r,i)=>{let aktif=i<streak;html+='<div style="background:'+(aktif?'#16a34a':'rgba(255,255,255,.2)')+';padding:8px 6px;border-radius:10px;font-size:11px;flex:1">Hari '+(i+1)+'<br><b>'+rupiah(r)+'</b><br>'+(aktif?'✅':i==streak&&!sudahKlaim?'🎁':'🔒')+'</div>';});
+  document.getElementById('dailyList').innerHTML=html;
+  document.getElementById('btnDaily').style.display = sudahKlaim?'none':'block';
+}
+function klaimDaily(){
+  if(lastDaily==today){alert('Udah klaim!');return}
+  let kemarin=new Date();kemarin.setDate(kemarin.getDate()-1);let kemarinStr=kemarin.toISOString().slice(0,10);
+  if(lastDaily!=kemarinStr && lastDaily!=''){streak=0;}
+  let hadiah=rewards[Math.min(streak,6)];duit+=hadiah;streak++;lastDaily=today;
+  if(streak==7){let pool=items.filter(x=>x.kelas=='Langka'||x.kelas=='Epik');let dapat=pool[Math.floor(Math.random()*pool.length)];inv[dapat.nama]=(inv[dapat.nama]||0)+1;alert('🎉 JACKPOT STREAK 7 HARI! Dapet '+rupiah(hadiah)+' + BONUS '+dapat.nama+'!');streak=0;}
+  else{alert('🎁 Daily Reward! Dapet '+rupiah(hadiah)+'! Streak: '+streak+' hari');}
+  save();render();renderDaily();
+}
+function renderMisi(){
+  document.getElementById('misiTanggal').innerText=today;
+  let list=[{judul:'🛒 Beli 3 Barang',prog:misi.beli,target:3,hadiah:15000,klaim:misi.klaimBeli,key:'beli'},{judul:'💰 Jual 2 Barang',prog:misi.jual,target:2,hadiah:20000,klaim:misi.klaimJual,key:'jual'},{judul:'🎁 Buka Gacha 3x',prog:misi.gacha,target:3,hadiah:25000,klaim:misi.klaimGacha,key:'gacha'}];
+  let html='';list.forEach(m=>{let persen=Math.min(100,m.prog/m.target*100);let btn=m.klaim?'<span>✅ Selesai</span>':m.prog>=m.target?'<button onclick="klaimMisi(\''+m.key+'\')" style="width:auto;background:#16a34a;color:#fff;padding:6px 10px">KLAIM '+rupiah(m.hadiah)+'</button>':'<span>'+m.prog+'/'+m.target+'</span>';html+='<div class="misi-item"><div style="flex:1"><b>'+m.judul+'</b><br><small>Hadiah '+rupiah(m.hadiah)+'</small><div class="bar-misi"><div style="width:'+persen+'%"></div></div></div><div>'+btn+'</div></div>';});
+  let semua=misi.klaimBeli&&misi.klaimJual&&misi.klaimGacha;
+  if(semua && !misi.klaimSemua){html+='<div class="misi-item" style="background:#fef3c7"><div><b>🏆 BONUS SEMUA MISI!</b><br><small>+ Rp 50.000</small></div><button onclick="klaimSemuaMisi()" style="width:auto;background:#f59e0b;color:#fff;padding:6px 10px">KLAIM BONUS</button></div>';}
+  else if(misi.klaimSemua){html+='<div class="misi-item" style="background:#dcfce7"><b>🏆 Semua misi hari ini selesai! Kamu pro!</b></div>';}
+  document.getElementById('listMisi').innerHTML=html;
+}
+function klaimMisi(key){
+  if(key=='beli' && misi.beli>=3 && !misi.klaimBeli){duit+=15000;misi.klaimBeli=true;alert('Misi Beli selesai! + Rp 15.000');}
+  if(key=='jual' && misi.jual>=2 && !misi.klaimJual){duit+=20000;misi.klaimJual=true;alert('Misi Jual selesai! + Rp 20.000');}
+  if(key=='gacha' && misi.gacha>=3 && !misi.klaimGacha){duit+=25000;misi.klaimGacha=true;alert('Misi Gacha selesai! + Rp 25.000');}
+  save();render();renderMisi();
+}
+function klaimSemuaMisi(){if(misi.klaimBeli&&misi.klaimJual&&misi.klaimGacha&&!misi.klaimSemua){duit+=50000;misi.klaimSemua=true;alert('BONUS! + Rp 50.000');save();render();renderMisi();}}
+function upgradeItem(nama){
+  let it=items.find(x=>x.nama==nama);let lvl=upgradeData[nama]||0;
+  if(lvl>=3){alert('Udah MAX Level 3!');return}
+  let biaya=Math.round(it.harga*0.3);
+  if(duit<biaya){alert('Duit kurang! Biaya '+rupiah(biaya));return}
+  if(!confirm('Upgrade '+nama+' Lv '+lvl+' -> Lv '+(lvl+1)+'? Biaya '+rupiah(biaya)+' Harga naik 50%!')) return;
+  duit-=biaya;upgradeData[nama]=lvl+1;it.harga=Math.round(it.harga*1.5/1000)*1000;it.modal=it.harga;
+  if(lvl+1==3){let urutan=['Biasa','Langka','Epik','Legendaris'];let idx=urutan.indexOf(it.kelas);if(idx<3){it.kelas=urutan[idx+1];alert('🎉 NAIK KELAS! '+nama+' jadi '+it.kelas.toUpperCase()+'! Harga '+rupiah(it.harga)+'!');}else{alert('🎉 MAX! '+nama+' udah Legendaris Lv 3!');}}
+  else{alert('✨ Upgrade berhasil! '+nama+' Lv '+(lvl+1)+', Harga '+rupiah(it.harga)+'!');}
+  bunyi(1000,0.3,'sine',0.25);save();render();
+}
+function filterRarity(k,btn){filter=k;document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');render();}
+function render(){
+  let nilai=0;for(let k in inv){let it=items.find(x=>x.nama==k);if(it)nilai+=it.harga*inv[k];}
+  document.getElementById('duit').innerText=rupiah(duit);
+  document.getElementById('nilaiBarang').innerText=rupiah(nilai);
+  document.getElementById('total').innerText=rupiah(duit+nilai);
+  document.getElementById('hari').innerText='Hari ke-'+hari+' | Duit awal Rp 200.000';
+  let total=duit+nilai;
+  let rank = total>=10000000?'👑 SULTAN THRIFTING!':total>=5000000?'🟡 KOLEKTOR LEGENDARIS!':total>=1000000?'🟣 KOLEKTOR EPIK!':total>=500000?'🔵 KOLEKTOR LANGKA!':'⚪ Pemula Thrifting';
+  document.getElementById('rank').innerText=rank;
+  let list = items.filter(it=>filter=='semua'||it.kelas==filter);
+  let html='';
+  list.forEach(it=>{
+    let i=items.indexOf(it);let diff=it.harga-it.modal;let persen=Math.round(diff/it.modal*100);let cls=diff>=0?'naik':'turun';
+    let badgeCls = it.kelas=='Biasa'?'biasa':it.kelas=='Langka'?'langka-bg':it.kelas=='Epik'?'epik-bg':'legendaris-bg';
+    let iconKelas = it.kelas=='Biasa'?'⚪':it.kelas=='Langka'?'🔵':it.kelas=='Epik'?'🟣':'🟡';
+    let lvl=upgradeData[it.nama]||0;
+    html+='<div class="p '+it.kelas.toLowerCase()+'"><img src="'+it.img+'"><b>'+it.nama+(lvl>0?' ⭐ Lv '+lvl:'')+'</b><span class="badge '+badgeCls+'">'+iconKelas+' '+it.kelas.toUpperCase()+'</span><div class="harga">'+rupiah(it.harga)+'</div><div class="'+cls+'">'+(diff>=0?'📈 +':'📉 ')+rupiah(Math.abs(diff))+' ('+persen+'%)</div><button class="btn-beli" onclick="beli('+i+')">BELI 1</button></div>';
+  });
+  document.getElementById('pasar').innerHTML=html;
+  let invHtml='';let ada=false;
+  for(let k in inv){if(inv[k]>0){ada=true;let it=items.find(x=>x.nama==k);let lvl=upgradeData[k]||0;let biayaUp=Math.round(it.harga*0.3);invHtml+='<div class="inv-item"><img src="'+it.img+'"><div style="flex:1"><b>'+k+(lvl>0?' ⭐ Lv '+lvl:'')+'</b><br><small>'+it.kelas+' • Punya '+inv[k]+' • '+rupiah(it.harga)+'</small><br><button class="upgrade-btn" onclick="upgradeItem(\''+k+'\')">✨ UPGRADE ('+rupiah(biayaUp)+')</button></div><div style="text-align:right"><b>'+rupiah(it.harga*inv[k])+'</b><br><button onclick="jual(\''+k+'\')" style="width:auto;background:#f59e0b;color:#fff;padding:6px 10px">JUAL</button></div></div>';}}
+  if(!ada) invHtml='<p style="text-align:center">Koleksi kosong! Buka Gacha!</p>';
+  document.getElementById('inv').innerHTML=invHtml;
+  renderDaily();renderMisi();
+}
+function beli(i){let it=items[i];if(duit<it.harga){alert('Duit kurang!');return}duit-=it.harga;inv[it.nama]=(inv[it.nama]||0)+1;misi.beli++;save();render();bunyi(700,0.1)}
+function jual(nama){let it=items.find(x=>x.nama==nama);if(!inv[nama]||inv[nama]<=0)return;inv[nama]--;duit+=it.harga;misi.jual++;save();render();bunyi(900,0.15)}
+function jualSemua(){let total=0;let count=0;for(let k in inv){let it=items.find(x=>x.nama==k);total+=it.harga*inv[k];count+=inv[k];inv[k]=0;}if(total==0){alert('Gak ada koleksi!');return}misi.jual+=count;duit+=total;save();render();alert('Jual semua! Dapet '+rupiah(total));}
+function gacha(jumlah){
+  let harga = jumlah==1?25000:100000;
+  if(duit<harga){alert('Duit kurang buat Gacha!');return}
+  duit-=harga;save();render();
+  let anim=document.getElementById('gachaAnimasi');let box=document.getElementById('hasilGacha');
+  box.style.display='none';anim.style.display='block';document.getElementById('imgBox').classList.add('goyang');
+  let muter=document.getElementById('imgMuter');let teks=document.getElementById('teksMuter');let count=0;
+  let interval=setInterval(()=>{
+    let acak=items[Math.floor(Math.random()*items.length)];muter.src=acak.img;teks.innerText='🎲 Lagi ngacak... '+acak.nama;suaraMuter();count++;
+    if(count>18){clearInterval(interval);document.getElementById('imgBox').classList.remove('goyang');anim.style.display='none';
+      let hasil=[];for(let n=0;n<jumlah;n++){let r=Math.random()*100;let kelas=r<60?'Biasa':r<85?'Langka':r<95?'Epik':'Legendaris';let pool=items.filter(x=>x.kelas==kelas);let dapat=pool[Math.floor(Math.random()*pool.length)];inv[dapat.nama]=(inv[dapat.nama]||0)+1;hasil.push(dapat);}
+      misi.gacha+=jumlah;save();render();
+      let adaLegendaris=hasil.some(h=>h.kelas=='Legendaris');let adaEpik=hasil.some(h=>h.kelas=='Epik');
+      if(adaLegendaris) suaraJackpot();else if(adaEpik) suaraEpik();
+      box.style.display='block';box.classList.add('pop');if(adaLegendaris) box.classList.add('jackpot');else box.classList.remove('jackpot');
+      let html= adaLegendaris?'<h2>🟡🟡 JACKPOT LEGENDARIS!!! 🟡🟡</h2>':adaEpik?'<h3>🟣 WAH DAPET EPIK!</h3>':'<h3>🎉 KAMU DAPET!</h3>';
+      hasil.forEach(d=>{let warna=d.kelas=='Legendaris'?'#f59e0b':d.kelas=='Epik'?'#a855f7':d.kelas=='Langka'?'#3b82f6':'#9ca3af';html+='<div style="border:3px solid '+warna+';border-radius:10px;padding:8px;margin:8px 0" class="pop"><img src="'+d.img+'"><b>'+d.nama+'</b><br><span style="background:'+warna+';color:#fff;padding:2px 8px;border-radius:10px;font-size:12px">'+d.kelas+'</span><br>Harga jual: <b>'+rupiah(d.harga)+'</b></div>';});
+      box.innerHTML=html;box.scrollIntoView({behavior:'smooth'});
+    }
+  },120);
+}
+function acakHarga(){hari++;items.forEach(it=>{let range=it.kelas=='Biasa'?0.2:it.kelas=='Langka'?0.4:it.kelas=='Epik'?0.7:1.2;let naikTurun=(Math.random()-0.45)*range;it.harga=Math.max(1000,Math.round(it.harga*(1+naikTurun)/1000)*1000);});save();render();}
+function resetGame(){if(confirm('Ulang dari awal?')){duit=200000;inv={};upgradeData={};hari=1;streak=0;lastDaily='';misi={tgl:today,beli:0,jual:0,gacha:0,klaimBeli:false,klaimJual:false,klaimGacha:false,klaimSemua:false};save();render();}}
+setInterval(acakHarga,30000);
+render();
+</script>
+</body>
+</html>
